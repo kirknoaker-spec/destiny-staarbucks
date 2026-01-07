@@ -1,0 +1,1342 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <title>Destiny Secondary STAAR’Bucks — STAAR Prep Generator (Grades 6–8)</title>
+  <style>
+    :root{
+      --bg:#0b1020;
+      --text:#e9ecf5;
+      --muted:#a9b1cc;
+      --accent:#ff3b3b;
+      --accent2:#7aa2ff;
+      --ok:#2fe27a;
+      --bad:#ff5f73;
+      --border:#263055;
+      --shadow: 0 18px 40px rgba(0,0,0,.35);
+      --radius: 18px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono","Courier New", monospace;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background: radial-gradient(1200px 700px at 10% 10%, rgba(122,162,255,.16), transparent 60%),
+                  radial-gradient(900px 600px at 90% 20%, rgba(255,59,59,.12), transparent 55%),
+                  linear-gradient(180deg, #070a14 0%, var(--bg) 55%, #070a14 100%);
+      color: var(--text);
+    }
+    header{
+      position:sticky; top:0; z-index:20;
+      backdrop-filter: blur(10px);
+      background: rgba(7,10,20,.78);
+      border-bottom: 1px solid var(--border);
+    }
+    .wrap{max-width:1180px; margin:0 auto; padding:16px}
+    .topbar{display:flex; align-items:center; justify-content:space-between; gap:12px}
+    .brand{display:flex; align-items:center; gap:12px}
+    .logo{
+      width:44px; height:44px; border-radius:14px;
+      display:grid; place-items:center;
+      background: linear-gradient(135deg, rgba(255,59,59,.95), rgba(122,162,255,.85));
+      box-shadow: 0 14px 30px rgba(255,59,59,.15);
+      border:1px solid rgba(255,255,255,.12);
+    }
+    .brand h1{margin:0; font-size:18px; letter-spacing:.2px}
+    .brand .sub{color:var(--muted); font-size:12px; margin-top:2px}
+    .pillrow{display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end}
+    .pill{
+      border:1px solid var(--border);
+      background: rgba(18,26,51,.72);
+      padding:8px 10px;
+      border-radius:999px;
+      display:flex; gap:10px; align-items:center;
+      box-shadow: 0 8px 18px rgba(0,0,0,.22);
+    }
+    .pill b{font-variant-numeric: tabular-nums}
+    .pill .tag{color:var(--muted); font-size:12px}
+
+    main .grid{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:14px;
+      padding:16px;
+      max-width:1180px;
+      margin:0 auto;
+    }
+    @media (max-width: 980px){ main .grid{grid-template-columns:1fr} .pillrow{justify-content:flex-start} }
+
+    .card{
+      background: linear-gradient(180deg, rgba(18,26,51,.96), rgba(12,18,38,.96));
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .card .hd{
+      padding:14px 14px 12px 14px;
+      border-bottom: 1px solid var(--border);
+      display:flex; justify-content:space-between; align-items:flex-start; gap:12px;
+    }
+    .card .hd h2{margin:0; font-size:15px}
+    .card .hd .small{color:var(--muted); font-size:12px; margin-top:3px}
+    .card .bd{padding:14px}
+    .row{display:flex; gap:10px; flex-wrap:wrap}
+    .row > *{flex:1}
+    label{display:block; font-size:12px; color:var(--muted); margin-bottom:6px}
+    input, select{
+      width:100%;
+      background: rgba(7,10,20,.7);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 12px;
+      padding:10px 12px;
+      outline:none;
+    }
+
+    .btns{display:flex; gap:10px; flex-wrap:wrap; margin-top:10px}
+    button{
+      appearance:none; border:none;
+      background: rgba(122,162,255,.18);
+      color: var(--text);
+      border: 1px solid rgba(122,162,255,.28);
+      padding:10px 12px;
+      border-radius: 14px;
+      cursor:pointer;
+      transition: transform .08s ease, filter .08s ease, background .15s ease;
+      font-weight:650;
+    }
+    button:hover{filter:brightness(1.05)}
+    button:active{transform:translateY(1px)}
+    .primary{background: rgba(255,59,59,.20); border-color: rgba(255,59,59,.35)}
+    .ghost{background: rgba(0,0,0,0); border-color: rgba(255,255,255,.14); font-weight:600}
+    .good{background: rgba(47,226,122,.14); border-color: rgba(47,226,122,.26)}
+    .muted{color:var(--muted)}
+
+    .qbox{
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(7,10,20,.45);
+      border-radius: 16px;
+      padding:12px;
+    }
+    .qmeta{display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:space-between; margin-bottom:10px}
+    .chip{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:7px 10px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(18,26,51,.50);
+      font-size:12px;
+      color: var(--muted);
+    }
+    .chip strong{color:var(--text)}
+    .qtext{line-height:1.35; font-size:14.5px}
+    .choices{margin-top:10px; display:grid; gap:8px}
+    .choice{
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(18,26,51,.35);
+      border-radius: 14px;
+      padding:10px;
+      display:flex; gap:10px;
+      align-items:flex-start;
+    }
+    .choice .letter{
+      width:28px; height:28px;
+      border-radius:10px;
+      display:grid; place-items:center;
+      background: rgba(122,162,255,.18);
+      border:1px solid rgba(122,162,255,.28);
+      font-weight:800;
+      flex:0 0 auto;
+    }
+    .ansrow{display:flex; gap:10px; flex-wrap:wrap; margin-top:12px; align-items:flex-end}
+    .ansrow .ans{flex: 1 1 260px}
+    .ansrow .actions{flex: 0 0 auto; display:flex; gap:10px; flex-wrap:wrap}
+    .feedback{
+      margin-top:12px;
+      padding:10px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(18,26,51,.35);
+      display:none;
+    }
+    .feedback.ok{display:block; border-color: rgba(47,226,122,.28); background: rgba(47,226,122,.10)}
+    .feedback.no{display:block; border-color: rgba(255,95,115,.28); background: rgba(255,95,115,.10)}
+    details{
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(7,10,20,.40);
+      border-radius: 16px;
+      padding:10px 12px;
+      margin-top:10px;
+    }
+    summary{
+      cursor:pointer;
+      font-weight:750;
+      list-style:none;
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+    }
+    summary::-webkit-details-marker{display:none}
+    .kicker{color:var(--muted); font-size:12px; margin-top:6px}
+    .supportGrid{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+    @media (max-width: 620px){ .supportGrid{grid-template-columns:1fr} }
+    .callout{
+      border-left:3px solid rgba(255,59,59,.55);
+      padding:10px 12px;
+      background: rgba(255,59,59,.08);
+      border-radius: 14px;
+      margin-top:10px;
+    }
+    .svgbox{
+      margin-top:10px;
+      border-radius:16px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(18,26,51,.25);
+      padding:10px;
+      overflow:auto;
+    }
+    .hr{height:1px; background: rgba(255,255,255,.10); margin:12px 0}
+    .rightcol .card{position:sticky; top:88px}
+    .tinybtn{padding:8px 10px; border-radius:12px; font-size:12px; font-weight:700}
+    .mono{font-family:var(--mono)}
+    .footer{max-width:1180px; margin:0 auto; padding:0 16px 18px; color:var(--muted); font-size:12px}
+  
+    /* Ensure select options are visible on dark UI */
+    select option{
+      background: #0b1020;
+      color: #e9ecf5;
+    }
+    /* Printing */
+    .printOnly{display:none}
+    .screenOnly{display:block}
+    @media print{
+      header, .rightcol, #btnGenerate, #btnNewSubject, #btnReset, #btnPrint, #btnOpenBill, #btnPrintBill, #btnCloseBill, #btnDownloadBill { display:none !important; }
+      .screenOnly{display:none !important}
+      .printOnly{display:block !important}
+      body{ background:#fff !important; color:#000 !important; }
+      main .grid{ display:block !important; padding:0 !important; }
+      .card{ box-shadow:none !important; border:none !important; background:#fff !important; }
+      .card .hd, .card .bd{ border:none !important; }
+    }
+
+</style>
+</head>
+
+<body>
+<header>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 48 48" fill="none">
+            <path d="M24 4c8.8 0 16 7.2 16 16 0 10.7-8.7 20-16 24-7.3-4-16-13.3-16-24C8 11.2 15.2 4 24 4Z" fill="rgba(0,0,0,.25)"/>
+            <path d="M24 7c7.2 0 13 5.8 13 13 0 9-7.7 17.2-13 20.2C18.7 37.2 11 29 11 20c0-7.2 5.8-13 13-13Z" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.20)"/>
+            <path d="M17 19h14" stroke="rgba(255,255,255,.55)" stroke-width="2" stroke-linecap="round"/>
+            <path d="M19 16c1.3-1.8 3.2-3 5-3 1.8 0 3.7 1.2 5 3" stroke="rgba(255,255,255,.55)" stroke-width="2" stroke-linecap="round"/>
+            <path d="M18 24c1.5 2 3.6 3 6 3s4.5-1 6-3" stroke="rgba(255,255,255,.55)" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Destiny Secondary STAAR’Bucks</h1>
+          <div class="sub">Destiny Secondary grade-accurate STAAR prep (6: Math + Reading | 7: Math + Reading | 8: Bio + Alg I + Reading + SS)</div>
+        </div>
+      </div>
+
+      <div class="pillrow">
+        <div class="pill"><span class="tag">STAAR’Bucks</span> <b id="bucks">0</b></div>
+        <div class="pill"><span class="tag">Streak</span> <b id="streak">0</b></div>
+        <div class="pill"><span class="tag">Level</span> <b id="level">1</b></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="grid">
+    <section class="card">
+      <div class="hd">
+        <div>
+          <h2>Start a Round</h2>
+          <div class="small">Select grade → subject auto-matches STAAR tests → get 2 questions → solve on paper → check.</div>
+        </div>
+        <div class="chip"><strong>Zero-Answer</strong> mode • coaching only</div>
+      </div>
+      <div class="bd">
+        <div class="row">
+          <div>
+            <label for="studentName">Student name (optional)</label>
+            <input id="studentName" placeholder="e.g., Jordan" />
+          </div>
+          <div>
+            <label for="grade">Grade</label>
+            <select id="grade">
+              <option value="6">Grade 6</option>
+              <option value="7" selected>Grade 7</option>
+              <option value="8">Grade 8</option>
+            </select>
+          </div>
+          <div>
+            <label for="subject">Subject (auto-filters by grade)</label>
+            <select id="subject"></select>
+          </div>
+          <div>
+            <label for="mode">Round type</label>
+            <select id="mode">
+              <option value="mixed" selected>Mixed (within subject)</option>
+              <option value="skills">Skills Builder</option>
+              <option value="test">Test Day (timed vibe)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="btns">
+          <button class="primary" id="btnGenerate">Generate 2 Questions</button>
+          <button class="ghost" id="btnNewSubject">New Subject Round</button>
+          <button class="ghost" id="btnReset">Reset Progress</button>
+          <button class="ghost" id="btnPrint">Print Round</button>
+          <button class="primary" id="btnOpenBill">Generate STAAR’Buck(s)</button>
+          <button class="ghost" id="btnPrintBill">Print STAAR’Buck(s)</button>
+        </div>
+
+        <div class="hr"></div>
+        <div id="roundArea"></div>
+
+        <div id="billArea" class="screenOnly" style="display:none; margin-top:12px">
+          <div class="qbox">
+            <div class="qmeta">
+              <div class="chip"><strong>STAAR’Buck Generator</strong> <span class="muted">•</span> print & redeem</div>
+              <div class="chip"><span class="muted">Session total</span> <strong id="sessionTotalChip">0</strong></div>
+            </div>
+
+            <div class="row" style="margin-top:6px">
+              <div>
+                <label for="billMode">Generate</label>
+                <select id="billMode">
+                  <option value="total" selected>One bill for TOTAL session STAAR’Bucks</option>
+                  <option value="ones">Multiple $1 STAAR’Bucks (one per buck)</option>
+                </select>
+              </div>
+            </div>
+            <div class="kicker muted" style="margin-top:6px">
+              Recommended: <b>Total</b> for quick turn-in. Use <b>$1 bills</b> if your store redeems like real currency.
+            </div>
+
+            <div class="svgbox" id="billPreviewBox" aria-label="STAAR’Buck bill preview"></div>
+
+            <div class="btns">
+              <button class="ghost" id="btnDownloadBill">Download</button>
+              <button class="ghost" id="btnCloseBill">Hide</button>
+            </div>
+
+            <div class="kicker muted">
+              Contest: Grade with the most STAAR’Bucks earns a pizza party + free 1/2 day.
+            </div>
+          </div>
+        </div>
+
+        <div class="printOnly" id="billSheet"></div>
+
+
+        <div class="footer" style="padding:0; margin-top:10px">
+          <b>Note:</b> Reading/SS/Biology/Algebra include STAAR-style item formats with original short passages/data visuals (so students practice the same thinking without memorizing passages).
+        </div>
+      </div>
+    </section>
+
+    <aside class="rightcol">
+      <section class="card">
+        <div class="hd">
+          <div>
+            <h2>Support Toolkit</h2>
+            <div class="small">Use these when you’re stuck (no answers shown).</div>
+          </div>
+          <button class="tinybtn ghost" id="btnFormula">Open Reference Sheet</button>
+        </div>
+        <div class="bd">
+          <div class="supportGrid">
+            <button id="btnRead" class="ghost">Read Like a Test-Detective</button>
+            <button id="btnPlan" class="ghost">Make a 3-Step Plan</button>
+            <button id="btnElim" class="ghost">Eliminate Choices</button>
+            <button id="btnEvidence" class="ghost">Evidence Hunt (RLA)</button>
+            <button id="btnGraph" class="ghost">Graph/Chart Moves</button>
+            <button id="btnCheck" class="ghost">Check for Reasonableness</button>
+          </div>
+
+          <div class="callout">
+            <b>Coach Tip:</b>
+            <div class="kicker" id="coachText">Pick grade first. Your subject list will change automatically.</div>
+          </div>
+
+          <details id="refSheet">
+            <summary>
+              Quick Reference (tap to open)
+              <span class="muted">Math + reading moves</span>
+            </summary>
+
+            <div class="svgbox">
+              <svg width="720" height="250" viewBox="0 0 720 250" fill="none">
+                <rect x="0" y="0" width="720" height="250" rx="16" fill="rgba(18,26,51,.25)" stroke="rgba(255,255,255,.10)"/>
+                <text x="18" y="34" fill="rgba(233,236,245,.92)" font-size="16" font-weight="800">Quick Moves (STAAR)</text>
+
+                <rect x="18" y="52" width="220" height="176" rx="14" fill="rgba(7,10,20,.45)" stroke="rgba(255,255,255,.10)"/>
+                <text x="34" y="78" fill="rgba(233,236,245,.90)" font-size="13" font-weight="800">Math</text>
+                <text x="34" y="104" fill="rgba(169,177,204,.95)" font-size="12">• Estimate first</text>
+                <text x="34" y="126" fill="rgba(169,177,204,.95)" font-size="12">• Units must match</text>
+                <text x="34" y="148" fill="rgba(169,177,204,.95)" font-size="12">• “per” means divide</text>
+                <text x="34" y="170" fill="rgba(169,177,204,.95)" font-size="12">• Show work cleanly</text>
+
+                <rect x="250" y="52" width="220" height="176" rx="14" fill="rgba(7,10,20,.45)" stroke="rgba(255,255,255,.10)"/>
+                <text x="266" y="78" fill="rgba(233,236,245,.90)" font-size="13" font-weight="800">Reading</text>
+                <text x="266" y="104" fill="rgba(169,177,204,.95)" font-size="12">• Reread the line</text>
+                <text x="266" y="126" fill="rgba(169,177,204,.95)" font-size="12">• Find evidence words</text>
+                <text x="266" y="148" fill="rgba(169,177,204,.95)" font-size="12">• Eliminate extremes</text>
+                <text x="266" y="170" fill="rgba(169,177,204,.95)" font-size="12">• Match tone & purpose</text>
+
+                <rect x="482" y="52" width="220" height="176" rx="14" fill="rgba(7,10,20,.45)" stroke="rgba(255,255,255,.10)"/>
+                <text x="498" y="78" fill="rgba(233,236,245,.90)" font-size="13" font-weight="800">Science / SS</text>
+                <text x="498" y="104" fill="rgba(169,177,204,.95)" font-size="12">• Read the data title</text>
+                <text x="498" y="126" fill="rgba(169,177,204,.95)" font-size="12">• Compare columns/axes</text>
+                <text x="498" y="148" fill="rgba(169,177,204,.95)" font-size="12">• Cause/effect words</text>
+                <text x="498" y="170" fill="rgba(169,177,204,.95)" font-size="12">• Pick best-supported</text>
+              </svg>
+            </div>
+          </details>
+        </div>
+      </section>
+    </aside>
+  </div>
+
+  <div class="footer">
+    Grade routing enforced: 6→Math+Reading • 7→Math+Reading • 8→Biology+Algebra I+Reading+Social Studies
+  </div>
+</main>
+
+<script>
+// ---------- Persistence ----------
+const store = {
+  get(k, fallback){
+    try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fallback; }
+    catch(e){ return fallback; }
+  },
+  set(k,v){ localStorage.setItem(k, JSON.stringify(v)); }
+};
+
+let state = store.get("staarbucks_state_v2", { bucks:0, streak:0, level:1 });
+let sessionEarned = 0; // counts only THIS session
+let sessionSerial = null;
+
+const $ = (s)=>document.querySelector(s);
+
+function syncTop(){
+  $("#bucks").textContent = state.bucks;
+  $("#streak").textContent = state.streak;
+  $("#level").textContent = state.level;
+  store.set("staarbucks_state_v2", state);
+}
+function award(points){
+  state.bucks += points;
+  state.level = Math.max(1, Math.floor(state.bucks / 50) + 1);
+  syncTop();
+}
+
+function awardSession(points){
+  sessionEarned += points;
+  const chip = document.getElementById('sessionTotalChip');
+  if (chip) chip.textContent = String(sessionEarned);
+  award(points);
+}
+function normalizeAnswer(s){ return String(s ?? "").trim().toUpperCase().replace(/\s+/g,''); }
+function randInt(min,max){ return Math.floor(Math.random()*(max-min+1))+min; }
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+function fmt(n){
+  if (Number.isInteger(n)) return String(n);
+  const s = n.toFixed(6).replace(/0+$/,'').replace(/\.$/,'');
+  return s;
+}
+function escapeHtml(str){
+  return String(str)
+    .replaceAll("&","&amp;")
+    .replaceAll("<","&lt;")
+    .replaceAll(">","&gt;")
+    .replaceAll('"',"&quot;")
+    .replaceAll("'","&#039;");
+}
+function setCoach(msg){ $("#coachText").textContent = msg; }
+
+// ---------- Grade → Subjects (ENFORCED) ----------
+const gradeSubjects = {
+  6: ["Math", "Reading"],
+  7: ["Math", "Reading"],
+  8: ["Algebra I", "Reading", "Biology", "Social Studies"]
+};
+
+function populateSubjects(){
+  const g = Number($("#grade").value);
+  const subSel = $("#subject");
+  const subs = gradeSubjects[g] || [];
+  const current = subSel.value;
+
+  subSel.innerHTML = subs.map(s => `<option value="${s}">${s}</option>`).join("");
+
+  if (subs.includes(current) && current){
+    subSel.value = current;
+  } else {
+    subSel.selectedIndex = 0;
+  }
+  subSel.style.color = "var(--text)";
+  setCoach(`Grade ${g} subjects loaded: ${subs.join(", ")}.`);
+}
+
+// ---------- Support Builder ----------
+function supportFor(kind, opts){
+  const base = { chunk: [], resources: [], strategies: [], checks: [] };
+
+  // universal strategies (never answers)
+  base.strategies.push(
+    "Underline what the question is asking you to find.",
+    "Circle key numbers/words. Write a one-line plan.",
+    "Eliminate answers that don’t match the question (wrong unit, wrong idea)."
+  );
+
+  if (kind === "math_units"){
+    base.resources.push("Conversion setup: multiply by a fraction that equals 1 so units cancel.");
+    base.strategies.push("Estimate first so you know the correct size of the answer.");
+  }
+  if (kind === "math_percent"){
+    base.resources.push("Percent → decimal: move decimal 2 places left (7% → 0.07).");
+    base.strategies.push("Check if you’re finding the part (tax) or the total (price + tax).");
+  }
+  if (kind === "rla_theme"){
+    base.resources.push("Theme = lesson/message about life, not just the topic.");
+    base.strategies.push("Look for repeated actions/choices + how the character changes.");
+  }
+  if (kind === "rla_vocab"){
+    base.resources.push("Use context clues: contrast words (but), examples (like), definition clues (means).");
+    base.strategies.push("Plug the answer into the sentence and test the tone.");
+  }
+  if (kind === "ss_timeline"){
+    base.resources.push("Timeline questions: identify what happened before/after, and cause/effect keywords.");
+    base.strategies.push("Use elimination: remove answers outside the time period shown.");
+  }
+  if (kind === "bio_data"){
+    base.resources.push("Science data: read the title, units, then compare one variable at a time.");
+    base.strategies.push("Avoid assumptions: choose the answer best supported by the data shown.");
+  }
+  if (kind === "alg_linear"){
+    base.resources.push("Slope = rise/run. y-intercept is where the line crosses the y-axis.");
+    base.strategies.push("Pick two clear points on the graph (grid intersections) to compute slope.");
+  }
+
+  if (opts?.givenNeed){
+    base.chunk.push("Given / Need:");
+    opts.givenNeed.forEach(x => base.chunk.push("• " + x));
+  }
+  if (opts?.chunkSteps){
+    base.chunk.push("Chunk It (do these in order):");
+    opts.chunkSteps.forEach(x => base.chunk.push("• " + x));
+  }
+  if (opts?.checkPrompts){
+    base.checks.push("Self-check:");
+    opts.checkPrompts.forEach(x => base.checks.push("• " + x));
+  }
+  return base;
+}
+
+// ---------- Question Bank ----------
+// NOTE: For non-math, we use STAAR-style item formats with ORIGINAL short passages/data to avoid passage memorization.
+// Students still practice the same thinking skills.
+
+function q_math_ruler_mm(){
+  // (Math) released-style conversion item
+  return {
+    id:"m_ruler_mm",
+    subject:"Math",
+    skill:"Unit conversion (in → mm)",
+    answerType:"mc",
+    correct:"C",
+    promptHtml: `
+      <div class="qtext">
+        The length of a ruler is 12 inches. There are approximately <b>25.4 millimeters</b> in 1 inch.<br/>
+        Which measurement is closest to the length of the ruler in millimeters?
+      </div>`,
+    choices:[["A","3,048 mm"],["B","30.48 mm"],["C","304.8 mm"],["D","3.048 mm"]],
+    checker(input){ return normalizeAnswer(input)===this.correct; },
+    supports: supportFor("math_units",{
+      givenNeed:["Given: 12 inches","Given: 25.4 mm per inch","Need: total mm"],
+      chunkSteps:[
+        "Set up multiplication with a conversion factor: (12 in) × (25.4 mm / 1 in).",
+        "Cancel inches; only millimeters should remain.",
+        "Estimate: 25 × 12 ≈ 300."
+      ],
+      checkPrompts:["Your answer should be close to 300 mm."]
+    })
+  };
+}
+
+function q_math_sales_tax(){
+  const price=[799,899,649,1250,1049][randInt(0,4)];
+  const taxRate=[6.25,7,8.25][randInt(0,2)];
+  const tax=+(price*(taxRate/100)).toFixed(2);
+  return {
+    id:`m_tax_${price}_${taxRate}`.replaceAll(".","_"),
+    subject:"Math",
+    skill:"Percent of a number (sales tax) — griddable",
+    answerType:"grid",
+    correct: fmt(tax),
+    promptHtml: `
+      <div class="qtext">
+        The price of a computer is <b>$${price}.00</b>. The sales tax rate is <b>${taxRate}%</b>.<br/>
+        What is the <b>sales tax</b> on this computer in dollars and cents?
+      </div>
+      <div class="kicker">Type your answer like: <span class="mono">62.93</span></div>`,
+    checker(input){
+      const got=Number(String(input).replace(/[^0-9.\-]/g,''));
+      if(!Number.isFinite(got)) return false;
+      return Math.abs(got-tax)<0.005;
+    },
+    supports: supportFor("math_percent",{
+      givenNeed:[`Given: $${price}.00`, `Given: ${taxRate}%`, "Need: tax amount (not total)"],
+      chunkSteps:[
+        "Convert percent to decimal (move 2 places).",
+        "Multiply price × decimal.",
+        "Round to the nearest cent."
+      ],
+      checkPrompts:["7% of $900 ≈ $63, so answers near that size make sense for similar numbers."]
+    })
+  };
+}
+
+// ---- Reading (Grade 6/7) ----
+function q_rla_theme(){
+  // Original short passage (STAAR-style)
+  const passage = `
+  <b>Passage:</b> Maya always rushed through homework so she could play video games.
+  One day she missed a question that seemed “too hard,” and her grade dropped.
+  Instead of quitting, she asked a classmate how they started problems.
+  Maya learned to slow down, write what she knew, and try one step at a time.
+  Within a week, she felt proud of the effort—not just the score.`;
+  return {
+    id:"rla_theme_1",
+    subject:"Reading",
+    skill:"Theme / central message (short passage)",
+    answerType:"mc",
+    correct:"B",
+    promptHtml: `
+      <div class="qtext">${passage}<br/><br/>
+      What is the best theme of this passage?</div>
+      <div class="svgbox" aria-label="Annotation graphic">
+        <svg width="560" height="120" viewBox="0 0 560 120" fill="none">
+          <rect x="0" y="0" width="560" height="120" rx="16" fill="rgba(18,26,51,.20)" stroke="rgba(255,255,255,.10)"/>
+          <text x="18" y="32" fill="rgba(233,236,245,.92)" font-size="14" font-weight="800">RLA Move: Evidence Hunt</text>
+          <rect x="18" y="45" width="524" height="54" rx="12" fill="rgba(7,10,20,.45)" stroke="rgba(255,255,255,.10)"/>
+          <text x="32" y="68" fill="rgba(169,177,204,.95)" font-size="12">Underline: problem → choice → change. Then match theme to that pattern.</text>
+          <text x="32" y="90" fill="rgba(169,177,204,.95)" font-size="12">Theme = life lesson (not just “homework” or “video games”).</text>
+        </svg>
+      </div>
+    `,
+    choices:[
+      ["A","People should avoid asking others for help."],
+      ["B","Effort and strategy can lead to improvement."],
+      ["C","Video games are more fun than homework."],
+      ["D","Grades do not matter if you try hard."]
+    ],
+    checker(input){ return normalizeAnswer(input)===this.correct; },
+    supports: supportFor("rla_theme",{
+      givenNeed:["Given: Maya changes her approach", "Need: theme (life lesson)"],
+      chunkSteps:[
+        "Identify the character’s problem at the beginning.",
+        "Find the turning point (what choice did she make?).",
+        "Find the outcome (how did she change?).",
+        "Pick the answer that matches that life lesson."
+      ],
+      checkPrompts:["Wrong choices are often too extreme, too specific, or contradicted by the passage."]
+    })
+  };
+}
+
+function q_rla_vocab(){
+  const passage = `
+  <b>Sentence:</b> “When the coach praised Jordan’s practice habits, Jordan felt <i>relieved</i> because the hard work had paid off.”`;
+  return {
+    id:"rla_vocab_1",
+    subject:"Reading",
+    skill:"Vocabulary in context",
+    answerType:"mc",
+    correct:"C",
+    promptHtml: `<div class="qtext">${passage}<br/><br/>What does the word <b>relieved</b> most likely mean in this sentence?</div>`,
+    choices:[
+      ["A","confused"],
+      ["B","angry"],
+      ["C","less worried"],
+      ["D","hungry"]
+    ],
+    checker(input){ return normalizeAnswer(input)===this.correct; },
+    supports: supportFor("rla_vocab",{
+      givenNeed:["Given: praised + hard work paid off", "Need: meaning of relieved"],
+      chunkSteps:[
+        "Look for the reason clue after 'because'.",
+        "Ask: What feeling matches success after stress?",
+        "Test the word in the sentence: does it fit the tone?"
+      ],
+      checkPrompts:["If the clue is positive, extreme negative answers usually don’t fit."]
+    })
+  };
+}
+
+// ---- Social Studies (Grade 8) ----
+function q_ss_timeline(){
+  return {
+    id:"ss_timeline_1",
+    subject:"Social Studies",
+    skill:"Timeline reasoning / cause-effect",
+    answerType:"mc",
+    correct:"H",
+    promptHtml: `
+      <div class="qtext">
+        Study the simplified timeline below. Which event happened <b>closest in time</b> to the adoption of the U.S. Constitution?
+      </div>
+      <div class="svgbox" aria-label="Timeline graphic">
+        <svg width="620" height="150" viewBox="0 0 620 150" fill="none">
+          <rect x="0" y="0" width="620" height="150" rx="16" fill="rgba(18,26,51,.20)" stroke="rgba(255,255,255,.10)"/>
+          <line x1="40" y1="92" x2="580" y2="92" stroke="rgba(233,236,245,.55)" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="120" cy="92" r="8" fill="rgba(122,162,255,.8)"/>
+          <circle cx="260" cy="92" r="8" fill="rgba(122,162,255,.8)"/>
+          <circle cx="360" cy="92" r="8" fill="rgba(255,59,59,.85)"/>
+          <circle cx="500" cy="92" r="8" fill="rgba(122,162,255,.8)"/>
+          <text x="95" y="70" fill="rgba(169,177,204,.95)" font-size="12">1776</text>
+          <text x="235" y="70" fill="rgba(169,177,204,.95)" font-size="12">1781</text>
+          <text x="332" y="70" fill="rgba(233,236,245,.95)" font-size="12" font-weight="800">1787</text>
+          <text x="475" y="70" fill="rgba(169,177,204,.95)" font-size="12">1791</text>
+          <text x="82" y="120" fill="rgba(169,177,204,.95)" font-size="12">Declaration</text>
+          <text x="222" y="120" fill="rgba(169,177,204,.95)" font-size="12">Articles</text>
+          <text x="320" y="120" fill="rgba(233,236,245,.95)" font-size="12" font-weight="800">Constitution</text>
+          <text x="460" y="120" fill="rgba(169,177,204,.95)" font-size="12">Bill of Rights</text>
+        </svg>
+      </div>
+    `,
+    choices:[
+      ["F","The Declaration of Independence (1776)"],
+      ["G","The Articles of Confederation (1781)"],
+      ["H","The Bill of Rights (1791)"],
+      ["J","None of these events occurred after 1787"]
+    ],
+    checker(input){ return normalizeAnswer(input)===this.correct; },
+    supports: supportFor("ss_timeline",{
+      givenNeed:["Given: 1787 is Constitution", "Need: closest event in time"],
+      chunkSteps:[
+        "Find the year for each answer choice on the timeline.",
+        "Compute how many years away each one is from 1787.",
+        "Choose the smallest difference."
+      ],
+      checkPrompts:["Closest does not mean before; it can be after if it’s nearer."]
+    })
+  };
+}
+
+// ---- Biology (Grade 8) ----
+function q_bio_foodweb(){
+  // Simple data-based item
+  return {
+    id:"bio_foodweb_1",
+    subject:"Biology",
+    skill:"Energy flow / food web reasoning",
+    answerType:"mc",
+    correct:"D",
+    promptHtml: `
+      <div class="qtext">
+        A simple ecosystem includes grass → rabbit → hawk. Which statement is best supported?
+      </div>
+      <div class="svgbox" aria-label="Food chain graphic">
+        <svg width="560" height="150" viewBox="0 0 560 150" fill="none">
+          <rect x="0" y="0" width="560" height="150" rx="16" fill="rgba(18,26,51,.20)" stroke="rgba(255,255,255,.10)"/>
+          <rect x="36" y="52" width="140" height="46" rx="14" fill="rgba(47,226,122,.14)" stroke="rgba(47,226,122,.30)"/>
+          <rect x="210" y="52" width="140" height="46" rx="14" fill="rgba(122,162,255,.14)" stroke="rgba(122,162,255,.30)"/>
+          <rect x="384" y="52" width="140" height="46" rx="14" fill="rgba(255,59,59,.14)" stroke="rgba(255,59,59,.30)"/>
+          <text x="92" y="81" fill="rgba(233,236,245,.92)" font-size="13" font-weight="800">Grass</text>
+          <text x="262" y="81" fill="rgba(233,236,245,.92)" font-size="13" font-weight="800">Rabbit</text>
+          <text x="438" y="81" fill="rgba(233,236,245,.92)" font-size="13" font-weight="800">Hawk</text>
+          <path d="M176 75 L210 75" stroke="rgba(233,236,245,.55)" stroke-width="4" stroke-linecap="round"/>
+          <path d="M350 75 L384 75" stroke="rgba(233,236,245,.55)" stroke-width="4" stroke-linecap="round"/>
+          <text x="36" y="122" fill="rgba(169,177,204,.95)" font-size="12">Arrows show energy moving to the consumer.</text>
+        </svg>
+      </div>
+    `,
+    choices:[
+      ["A","The hawk is a producer."],
+      ["B","Energy increases at each level."],
+      ["C","The rabbit gets energy directly from the sun."],
+      ["D","The rabbit is a consumer that gets energy from the grass."]
+    ],
+    checker(input){ return normalizeAnswer(input)===this.correct; },
+    supports: supportFor("bio_data",{
+      givenNeed:["Given: grass → rabbit → hawk", "Need: best supported statement"],
+      chunkSteps:[
+        "Identify the producer (makes its own food): plants.",
+        "Identify consumers (eat other organisms): animals.",
+        "Follow the arrow direction to see who gets energy from whom."
+      ],
+      checkPrompts:["Producers are plants; consumers are animals. Energy does not increase up the chain."]
+    })
+  };
+}
+
+// ---- Algebra I (Grade 8) ----
+function q_alg_slope_from_graph(){
+  // Use a simple line with two points
+  const p1 = {x: 1, y: randInt(1,4)};
+  const slope = [1,2, -1, -2][randInt(0,3)];
+  const p2 = {x: 5, y: p1.y + slope*(5-p1.x)};
+  return {
+    id:`alg_slope_${p1.y}_${slope}`.replaceAll(".","_"),
+    subject:"Algebra I",
+    skill:"Slope from a graph",
+    answerType:"grid",
+    correct: fmt(slope),
+    promptHtml: `
+      <div class="qtext">
+        A line passes through points <b>(${p1.x}, ${p1.y})</b> and <b>(${p2.x}, ${p2.y})</b>.
+        What is the slope of the line?
+      </div>
+      <div class="svgbox" aria-label="Coordinate grid graphic">
+        ${graphSvg(p1, p2)}
+      </div>
+      <div class="kicker">Type your answer like: <span class="mono">2</span> or <span class="mono">-1</span></div>
+    `,
+    checker(input){
+      const got = Number(String(input).replace(/[^0-9.\-]/g,''));
+      if(!Number.isFinite(got)) return false;
+      return Math.abs(got - slope) < 1e-9;
+    },
+    supports: supportFor("alg_linear",{
+      givenNeed:[`Given: points (${p1.x}, ${p1.y}) and (${p2.x}, ${p2.y})`, "Need: slope"],
+      chunkSteps:[
+        "Write slope formula: (y2 − y1) / (x2 − x1).",
+        "Compute rise = y2 − y1.",
+        "Compute run = x2 − x1.",
+        "Divide rise/run; keep the sign."
+      ],
+      checkPrompts:["If the line goes up as x increases, slope is positive. Down → negative."]
+    })
+  };
+}
+
+function graphSvg(p1, p2){
+  // simple 0..6 x 0..8 grid
+  const w=560, h=210, pad=35;
+  const xMax=6, yMax=8;
+  const sx = (w-2*pad)/xMax;
+  const sy = (h-2*pad)/yMax;
+  const X = x => pad + x*sx;
+  const Y = y => h-pad - y*sy;
+
+  const x1=X(p1.x), y1=Y(p1.y);
+  const x2=X(p2.x), y2=Y(p2.y);
+
+  let gridLines="";
+  for(let x=0;x<=xMax;x++){
+    gridLines += `<line x1="${X(x)}" y1="${pad}" x2="${X(x)}" y2="${h-pad}" stroke="rgba(255,255,255,.08)"/>`;
+    gridLines += `<text x="${X(x)-3}" y="${h-pad+18}" font-size="11" fill="rgba(169,177,204,.9)">${x}</text>`;
+  }
+  for(let y=0;y<=yMax;y++){
+    gridLines += `<line x1="${pad}" y1="${Y(y)}" x2="${w-pad}" y2="${Y(y)}" stroke="rgba(255,255,255,.08)"/>`;
+    gridLines += `<text x="${pad-22}" y="${Y(y)+4}" font-size="11" fill="rgba(169,177,204,.9)">${y}</text>`;
+  }
+
+  return `
+    <svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" fill="none">
+      <rect x="0" y="0" width="${w}" height="${h}" rx="16" fill="rgba(18,26,51,.10)" stroke="rgba(255,255,255,.10)"/>
+      ${gridLines}
+      <line x1="${pad}" y1="${h-pad}" x2="${w-pad}" y2="${h-pad}" stroke="rgba(233,236,245,.45)" stroke-width="3" stroke-linecap="round"/>
+      <line x1="${pad}" y1="${h-pad}" x2="${pad}" y2="${pad}" stroke="rgba(233,236,245,.45)" stroke-width="3" stroke-linecap="round"/>
+
+      <line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="rgba(122,162,255,.75)" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="${x1}" cy="${y1}" r="6" fill="rgba(255,59,59,.85)"/>
+      <circle cx="${x2}" cy="${y2}" r="6" fill="rgba(255,59,59,.85)"/>
+      <text x="${x1+8}" y="${y1-8}" font-size="12" fill="rgba(233,236,245,.9)">(${p1.x}, ${p1.y})</text>
+      <text x="${x2+8}" y="${y2-8}" font-size="12" fill="rgba(233,236,245,.9)">(${p2.x}, ${p2.y})</text>
+    </svg>
+  `;
+}
+
+// ---------- Pools per subject ----------
+function poolFor(grade, subject){
+  const g = Number(grade);
+
+  // enforce grade mapping
+  const allowed = gradeSubjects[g] || [];
+  if (!allowed.includes(subject)) return [];
+
+  if (subject === "Math"){
+    // grade 6/7 math pool (can be expanded)
+    return [q_math_ruler_mm, q_math_sales_tax];
+  }
+  if (subject === "Reading"){
+    return [q_rla_theme, q_rla_vocab];
+  }
+  if (subject === "Social Studies"){
+    return [q_ss_timeline];
+  }
+  if (subject === "Biology"){
+    return [q_bio_foodweb];
+  }
+  if (subject === "Algebra I"){
+    return [q_alg_slope_from_graph];
+  }
+  return [];
+}
+
+// ---------- Rendering ----------
+function renderChoice(letter, text){
+  return `
+    <div class="choice" role="listitem">
+      <div class="letter">${letter}</div>
+      <div class="ctext">${escapeHtml(text)}</div>
+    </div>`;
+}
+function renderSupports(s){
+  const chunk = s.chunk.map(x=>`<div>${escapeHtml(x)}</div>`).join("");
+  const res = s.resources.map(x=>`<li>${escapeHtml(x)}</li>`).join("");
+  const strat = s.strategies.map(x=>`<li>${escapeHtml(x)}</li>`).join("");
+  const checks = s.checks.map(x=>`<div>${escapeHtml(x)}</div>`).join("");
+
+  return `
+    <details><summary>🧩 Chunk It (step-by-step help, no answers)</summary><div class="kicker">${chunk || "Start with: Given → Need → Plan"}</div></details>
+    <details><summary>📚 Resources</summary><ul class="kicker">${res || "<li>Use the toolkit buttons on the right.</li>"}</ul></details>
+    <details><summary>🎯 Test Strategy</summary><ul class="kicker">${strat || "<li>Estimate, then compute.</li>"}</ul></details>
+    <details><summary>✅ Self-Check</summary><div class="kicker">${checks || "Ask: Does it match the question AND the unit?"}</div></details>
+  `;
+}
+function difficultyFromSkill(skill){
+  const s = skill.toLowerCase();
+  if (s.includes("griddable") || s.includes("slope") || s.includes("data")) return "★★★";
+  if (s.includes("theme") || s.includes("conversion") || s.includes("timeline")) return "★★☆";
+  return "★☆☆";
+}
+function renderQuestionCard(q, idx){
+  const isMC = q.answerType === "mc";
+  const choicesHtml = isMC
+    ? `<div class="choices" role="list">${q.choices.map(c => renderChoice(c[0], c[1])).join("")}</div>`
+    : "";
+  const answerLabel = isMC ? `Type the letter (A/B/C/D or F/G/H/J)` : `Type your number (griddable)`;
+
+  return `
+    <div class="qbox" id="qbox_${idx}">
+      <div class="qmeta">
+        <div class="chip"><strong>Q${idx+1}</strong> <span class="muted">•</span> <span>${escapeHtml(q.skill)}</span></div>
+        <div class="chip"><span class="muted">Difficulty</span> <strong>${difficultyFromSkill(q.skill)}</strong></div>
+      </div>
+
+      ${q.promptHtml}
+      ${choicesHtml}
+
+      <div class="ansrow">
+        <div class="ans">
+          <label for="ans_${idx}">${answerLabel}</label>
+          <input id="ans_${idx}" placeholder="${isMC ? "e.g., C" : "e.g., -2"}" />
+        </div>
+        <div class="actions">
+          <button class="good" onclick="checkAnswer(${idx})">Check</button>
+          <button class="ghost" onclick="nudge(${idx})">I’m stuck</button>
+        </div>
+      </div>
+
+      <div id="fb_${idx}" class="feedback"></div>
+
+      ${renderSupports(q.supports)}
+      <div class="kicker muted">Subject: <b>${escapeHtml(q.subject)}</b></div>
+    </div>
+  `;
+}
+
+// ---------- Round logic ----------
+let activeRound = [];
+let qState = [];
+
+function generateRound(){
+  const g = Number($("#grade").value);
+  const subject = $("#subject").value;
+  const mode = $("#mode").value;
+
+  const factories = poolFor(g, subject);
+  if (!factories.length){
+    $("#roundArea").innerHTML = `<div class="qbox"><b>No items for this subject.</b> (This should not happen—grade routing prevents mismatches.)</div>`;
+    return;
+  }
+
+  let pool = factories.map(fn => fn());
+
+  // mode bias
+  if (mode === "skills"){
+    // keep easier items first
+    pool = pool.sort((a,b)=> difficultyFromSkill(a.skill).length - difficultyFromSkill(b.skill).length);
+  } else if (mode === "test"){
+    pool = shuffle(pool).sort((a,b)=> difficultyFromSkill(b.skill).length - difficultyFromSkill(a.skill).length);
+  } else {
+    pool = shuffle(pool);
+  }
+
+  activeRound = pool.slice(0,2);
+  qState = activeRound.map(() => ({ attempts: 0, earned: false }));
+  renderRound();
+  setCoach(`Round ready: Grade ${g} • ${subject}. Solve on paper first, then check.`);
+}
+
+function renderRound(){
+  const name = ($("#studentName").value || "").trim();
+  const g = $("#grade").value;
+  const subject = $("#subject").value;
+
+  const title = `
+    <div class="qmeta" style="margin-bottom:12px">
+      <div class="chip"><strong>Round Ready</strong> <span class="muted">•</span> Grade ${g} <span class="muted">•</span> ${escapeHtml(subject)} ${name ? "• " + escapeHtml(name) : ""}</div>
+      <div class="chip"><span class="muted">Goal</span> <strong>2 correct</strong> = bonus bucks</div>
+    </div>`;
+
+  const body = activeRound.map((q,i)=>renderQuestionCard(q,i)).join("");
+
+  const end = `
+    <div class="hr"></div>
+    <div class="qbox">
+      <div class="qtext"><b>Bonus Mission:</b> If you miss a question, don’t guess again immediately.</div>
+      <ol class="kicker">
+        <li>Rewrite the question in your own words.</li>
+        <li>Use <b>one</b> support (Chunk It OR Toolkit).</li>
+        <li>Try again with a clean plan.</li>
+      </ol>
+      <div class="btns">
+        <button class="primary" onclick="generateRound()">New Round (same subject)</button>
+        <button class="ghost" onclick="randomSubjectRound()">New Subject Round</button>
+      </div>
+    </div>`;
+
+  $("#roundArea").innerHTML = title + body + end;
+}
+
+window.checkAnswer = function(idx){
+  const q = activeRound[idx];
+  const input = $("#ans_"+idx).value;
+
+  qState[idx] = qState[idx] || { attempts: 0, earned: false };
+  const fb = $("#fb_"+idx);
+
+  // If student already checked once, no bucks can be earned (first-try only).
+  if (qState[idx].attempts >= 1){
+    const ok = q.checker(input);
+    if (ok){
+      fb.className = "feedback ok";
+      fb.innerHTML = `<b>✅ Correct.</b> <span class="kicker">No STAAR’Buck earned (first-try only).</span>`;
+    } else {
+      fb.className = "feedback no";
+      fb.innerHTML = `<b>Not yet.</b> <span class="kicker">No STAAR’Buck earned (first-try only). Use “Chunk It” + Toolkit to learn the move.</span>`;
+    }
+    return;
+  }
+
+  // First attempt
+  qState[idx].attempts = 1;
+  const ok = q.checker(input);
+
+  if (ok){
+    fb.className = "feedback ok";
+    fb.innerHTML = `<b>✅ Correct on the first try!</b> You earned <b>1 STAAR’Buck</b>.`;
+    if (!qState[idx].earned){
+      qState[idx].earned = true;
+      awardSession(1);
+      state.streak += 1;
+      syncTop();
+    }
+    if (state.streak > 0 && state.streak % 3 === 0){
+      awardSession(1);
+      fb.innerHTML += `<div class="kicker">🔥 Streak bonus: +1 (3 first-try correct in a row)</div>`;
+    }
+  } else {
+    fb.className = "feedback no";
+    fb.innerHTML = `<b>Not yet.</b> <span class="kicker">No STAAR’Buck on this one (first-try only). Use supports, then learn and move on.</span>`;
+    state.streak = 0;
+    syncTop();
+  }
+};
+
+window.nudge = function(idx){
+  const fb = $("#fb_"+idx);
+  fb.className = "feedback";
+  fb.style.display = "block";
+  fb.innerHTML = `
+    <b>Stuck Protocol (60 seconds):</b>
+    <ol class="kicker">
+      <li>Write <b>Given → Need</b> on your paper.</li>
+      <li>Pick <b>one</b> support: Chunk It OR Toolkit.</li>
+      <li>Estimate / predict what the answer should be like.</li>
+    </ol>`;
+};
+
+// ---------- Subject round helpers ----------
+function randomSubjectRound(){
+  const g = Number($("#grade").value);
+  const subs = gradeSubjects[g];
+  const current = $("#subject").value;
+  const choices = subs.filter(s => s !== current);
+  $("#subject").value = (choices.length ? choices[randInt(0, choices.length-1)] : current);
+  generateRound();
+}
+
+// ---------- Toolkit buttons ----------
+$("#btnFormula").addEventListener("click", ()=>{
+  const d = $("#refSheet");
+  d.open = !d.open;
+  setCoach(d.open ? "Use the sheet to choose the right approach — then solve." : "Back to work. Paper first.");
+});
+$("#btnRead").addEventListener("click", ()=> setCoach("Test-Detective: underline the task, circle key words, box units/evidence phrases."));
+$("#btnPlan").addEventListener("click", ()=> setCoach("3-Step Plan: 1) Translate 2) Compute/Find evidence 3) Check/justify."));
+$("#btnElim").addEventListener("click", ()=> setCoach("Eliminate: remove options that are too extreme, off-topic, wrong unit, or unsupported by text/data."));
+$("#btnEvidence").addEventListener("click", ()=> setCoach("RLA Evidence Hunt: find 1–2 lines that match the answer. If you can’t point to evidence, it’s probably wrong."));
+$("#btnGraph").addEventListener("click", ()=> setCoach("Graph/Chart Moves: read title+units, then compare one change at a time (don’t eyeball wildly)."));
+$("#btnCheck").addEventListener("click", ()=> setCoach("Reasonableness: does it match your estimate / the passage evidence / the data shown?"));
+
+// ---------- Controls ----------
+$("#btnGenerate").addEventListener("click", generateRound);
+$("#btnNewSubject").addEventListener("click", randomSubjectRound);
+
+$("#btnReset").addEventListener("click", ()=>{
+  if(!confirm("Reset STAAR’Bucks progress (bucks, streak, level)?")) return;
+  state = { bucks:0, streak:0, level:1 };
+  sessionEarned = 0;
+  sessionSerial = null;
+  const chip = document.getElementById('sessionTotalChip');
+  if (chip) chip.textContent = '0';
+  const billArea = document.getElementById('billArea');
+  if (billArea) billArea.style.display = 'none';
+  const billSheet = document.getElementById('billSheet');
+  if (billSheet) billSheet.innerHTML = '';
+  const billPreview = document.getElementById('billPreviewBox');
+  if (billPreview) billPreview.innerHTML = '';
+  store.set("staarbucks_state_v2", state);
+  syncTop();
+  $("#roundArea").innerHTML = "";
+  setCoach("Reset complete. Generate a new round to start earning.");
+});
+$("#btnPrint").addEventListener("click", ()=> window.print());
+$("#btnOpenBill").addEventListener("click", ()=>{ openBill(); });
+$("#btnPrintBill").addEventListener("click", ()=>{ openBill(); window.print(); });
+document.getElementById("btnDownloadBill")?.addEventListener("click", downloadBill);
+document.getElementById("btnCloseBill")?.addEventListener("click", ()=>{ const a=document.getElementById("billArea"); if(a) a.style.display="none"; setCoach("Bill hidden. Keep earning — then generate again at the end."); });
+document.getElementById("billMode")?.addEventListener("change", ()=>{ renderBill(); });
+
+// grade change routing
+$("#grade").addEventListener("change", ()=>{
+  populateSubjects();
+  $("#roundArea").innerHTML = "";
+  setCoach("Grade updated. Pick a subject and generate a round.");
+});
+$("#subject").addEventListener("change", ()=>{
+  $("#roundArea").innerHTML = "";
+  setCoach("Subject updated. Generate a round when ready.");
+});
+
+
+// ---------- STAAR’Buck Generator (Session Total) ----------
+function makeSerial(){
+  const yr = new Date().getFullYear();
+  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  let tail = "";
+  for(let i=0;i<6;i++) tail += chars[Math.floor(Math.random()*chars.length)];
+  return `DS-${yr}-${tail}`;
+}
+
+function billSvg({amount, name, grade, subject, dateStr, serial}){
+  const safeName = escapeHtml(name || "Student");
+  const safeGrade = escapeHtml(String(grade));
+  const safeSubject = escapeHtml(String(subject || ""));
+  const safeAmount = escapeHtml(String(amount));
+  const safeDate = escapeHtml(dateStr);
+  const safeSerial = escapeHtml(serial);
+
+  const title = "DESTINY SECONDARY";
+  const denom = `${safeAmount} STAAR’BUCK${Number(amount)===1 ? "" : "S"}`;
+
+  return `
+  <svg xmlns="http://www.w3.org/2000/svg" width="980" height="420" viewBox="0 0 980 420">
+    <defs>
+      <linearGradient id="g1" x1="0" x2="1">
+        <stop offset="0" stop-color="#101a33"/>
+        <stop offset="1" stop-color="#0b1020"/>
+      </linearGradient>
+      <linearGradient id="g2" x1="0" x2="1">
+        <stop offset="0" stop-color="#ff3b3b" stop-opacity=".28"/>
+        <stop offset="1" stop-color="#7aa2ff" stop-opacity=".22"/>
+      </linearGradient>
+      <pattern id="micro" width="10" height="10" patternUnits="userSpaceOnUse">
+        <path d="M0 10 L10 0" stroke="rgba(255,255,255,.05)" stroke-width="1"/>
+      </pattern>
+    </defs>
+
+    <rect x="18" y="18" width="944" height="384" rx="28" fill="url(#g1)" stroke="rgba(255,255,255,.18)" stroke-width="2"/>
+    <rect x="34" y="34" width="912" height="352" rx="22" fill="url(#micro)" stroke="rgba(255,255,255,.10)" stroke-width="2"/>
+
+    <rect x="34" y="34" width="912" height="92" rx="22" fill="url(#g2)" opacity=".95"/>
+    <text x="70" y="88" font-family="system-ui,Segoe UI,Arial" font-size="30" font-weight="900" fill="rgba(233,236,245,.95)" letter-spacing="2">${title}</text>
+    <text x="70" y="114" font-family="system-ui,Segoe UI,Arial" font-size="14" font-weight="700" fill="rgba(233,236,245,.75)">
+      STAAR Prep Store Voucher • Session Total (first-try wins only)
+    </text>
+
+    <g opacity=".14">
+      <text x="490" y="250" text-anchor="middle" font-family="system-ui,Segoe UI,Arial" font-size="84" font-weight="900" fill="#ffffff" letter-spacing="6">STAAR</text>
+      <text x="490" y="302" text-anchor="middle" font-family="system-ui,Segoe UI,Arial" font-size="48" font-weight="900" fill="#ffffff" letter-spacing="5">BUCKS</text>
+    </g>
+
+    <g>
+      <circle cx="92" cy="216" r="54" fill="rgba(255,59,59,.16)" stroke="rgba(255,59,59,.35)" stroke-width="2"/>
+      <circle cx="888" cy="216" r="54" fill="rgba(122,162,255,.14)" stroke="rgba(122,162,255,.35)" stroke-width="2"/>
+      <text x="92" y="225" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="34" font-weight="900" fill="rgba(233,236,245,.92)">${safeAmount}</text>
+      <text x="888" y="225" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="34" font-weight="900" fill="rgba(233,236,245,.92)">${safeAmount}</text>
+    </g>
+
+    <text x="490" y="206" text-anchor="middle" font-family="system-ui,Segoe UI,Arial" font-size="34" font-weight="900" fill="rgba(233,236,245,.95)">${denom}</text>
+
+    <g font-family="system-ui,Segoe UI,Arial" font-size="16" fill="rgba(233,236,245,.85)">
+      <text x="70" y="260"><tspan font-weight="800">Student:</tspan> ${safeName}</text>
+      <text x="70" y="288"><tspan font-weight="800">Grade:</tspan> ${safeGrade}</text>
+      <text x="70" y="316"><tspan font-weight="800">Subject:</tspan> ${safeSubject}</text>
+      <text x="70" y="344"><tspan font-weight="800">Date:</tspan> ${safeDate}</text>
+
+      <text x="560" y="260"><tspan font-weight="800">Serial:</tspan> ${safeSerial}</text>
+      <text x="560" y="288"><tspan font-weight="800">Rule:</tspan> 1 buck per question — first try only</text>
+      <text x="560" y="316"><tspan font-weight="800">Redeem:</tspan> Destiny Secondary STAAR Store</text>
+    </g>
+
+    <g>
+      <line x1="70" y1="380" x2="370" y2="380" stroke="rgba(233,236,245,.35)" stroke-width="2"/>
+      <text x="70" y="402" font-family="system-ui,Segoe UI,Arial" font-size="12" fill="rgba(233,236,245,.65)">Teacher/Proctor Signature</text>
+      <line x1="560" y1="380" x2="910" y2="380" stroke="rgba(233,236,245,.35)" stroke-width="2"/>
+      <text x="560" y="402" font-family="system-ui,Segoe UI,Arial" font-size="12" fill="rgba(233,236,245,.65)">Store Verification</text>
+    </g>
+  </svg>`;
+}
+
+function renderBill(){
+  const name = ($("#studentName").value || "").trim() || "Student";
+  const grade = $("#grade").value;
+  const subject = $("#subject").value || "";
+  const dateStr = new Date().toLocaleDateString(undefined, { year:"numeric", month:"short", day:"numeric" });
+  if (!sessionSerial) sessionSerial = makeSerial();
+
+  const modeSel = document.getElementById("billMode");
+  const billMode = modeSel ? modeSel.value : "total";
+
+  let previewHtml = "";
+  let printHtml = "";
+
+  if (billMode === "ones"){
+    const n = Math.max(0, Math.floor(sessionEarned));
+    const tiles = [];
+    for (let i=1; i<=n; i++){
+      const serial = `${sessionSerial}-${String(i).padStart(2,'0')}`;
+      tiles.push(billSvg({amount:1, name, grade, subject, dateStr, serial}));
+    }
+    const previewTiles = tiles.slice(0,6).map(s => `<div style="transform:scale(.65); transform-origin:top left; margin:0 0 10px 0">${s}</div>`).join("");
+    previewHtml = `<div class="kicker"><b>$1 Bill Pack</b>: ${n} bill(s) generated. (Preview shows up to 6.)</div>`
+                + `<div style="display:grid; gap:10px">${previewTiles || "<div class='kicker muted'>Earn some STAAR’Bucks first, then generate.</div>"}</div>`;
+
+    const printTiles = tiles.map(s => `<div style="break-inside:avoid; transform:scale(.85); transform-origin:top left; margin:0 0 14px 0">${s}</div>`).join("");
+    printHtml = `<div style="font-family:system-ui,Segoe UI,Arial; font-size:14px; font-weight:800; margin:0 0 6px 0">Destiny Secondary STAAR’Buck Pack — ${n} bill(s)</div>`
+              + `<div style="display:grid; gap:10px">${printTiles}</div>`
+              + `<div style="font-family:system-ui,Segoe UI,Arial; font-size:12px; color:#333; margin-top:8px">Contest: Grade with most STAAR’Bucks earns pizza party + free 1/2 day.</div>`;
+  } else {
+    const svg = billSvg({amount: sessionEarned, name, grade, subject, dateStr, serial: sessionSerial});
+    previewHtml = svg;
+    printHtml = `<div style="margin:0 auto; width:980px; max-width:100%">${svg}</div>`
+              + `<div style="font-family:system-ui,Segoe UI,Arial; font-size:12px; color:#333; margin-top:8px">Contest: Grade with most STAAR’Bucks earns pizza party + free 1/2 day.</div>`;
+  }
+
+  const box = document.getElementById("billPreviewBox");
+  if (box) box.innerHTML = previewHtml;
+
+  const sheet = document.getElementById("billSheet");
+  if (sheet) sheet.innerHTML = printHtml;
+
+  const chip = document.getElementById("sessionTotalChip");
+  if (chip) chip.textContent = String(sessionEarned);
+}
+
+function openBill(){
+  renderBill();
+  const area = document.getElementById("billArea");
+  if (area) area.style.display = "block";
+  setCoach("STAAR’Buck(s) generated. Print them or download for later.");
+}
+
+function downloadBillPackHtml(htmlStr, filename){
+  const blob = new Blob([htmlStr], {type:"text/html;charset=utf-8"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+}
+
+function downloadBill(){
+  renderBill();
+  const modeSel = document.getElementById("billMode");
+  const billMode = modeSel ? modeSel.value : "total";
+
+  if (billMode === "ones"){
+    const n = Math.max(0, Math.floor(sessionEarned));
+    const name = ($("#studentName").value || "").trim() || "Student";
+    const grade = $("#grade").value;
+    const subject = $("#subject").value || "";
+    const dateStr = new Date().toLocaleDateString(undefined, { year:"numeric", month:"short", day:"numeric" });
+    if (!sessionSerial) sessionSerial = makeSerial();
+
+    let bills = "";
+    for (let i=1; i<=n; i++){
+      const serial = `${sessionSerial}-${String(i).padStart(2,'0')}`;
+      bills += `<div style="margin:0 0 12px 0; page-break-inside:avoid">${billSvg({amount:1,name,grade,subject,dateStr,serial})}</div>`;
+    }
+
+    const pack = `<!doctype html><html><head><meta charset="utf-8"><title>STAAR’Buck Pack</title></head>
+      <body style="font-family:system-ui,Segoe UI,Arial; margin:16px">
+      <h2 style="margin:0 0 6px 0">Destiny Secondary STAAR’Buck Pack — ${n} bill(s)</h2>
+      <div style="color:#333; font-size:12px; margin:0 0 12px 0">Contest: Grade with most STAAR’Bucks earns pizza party + free 1/2 day.</div>
+      ${bills || "<p>No bucks yet.</p>"}
+      </body></html>`;
+
+    downloadBillPackHtml(pack, `Destiny_Secondary_STAARbuck_Pack_${sessionSerial || "session"}.html`);
+    return;
+  }
+
+  // total bill: download SVG
+  const box = document.getElementById("billPreviewBox");
+  const svg = box ? box.querySelector("svg") : null;
+  if (!svg) return;
+
+  const blob = new Blob([svg.outerHTML], {type:"image/svg+xml;charset=utf-8"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `Destiny_Secondary_STAARbuck_${sessionSerial || "session"}.svg`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+}
+
+// init
+syncTop();
+populateSubjects();
+const chipInit = document.getElementById('sessionTotalChip');
+if (chipInit) chipInit.textContent = '0';
+setCoach("Pick grade first. Your subject list updates automatically. Then generate a round.");
+</script>
+</body>
+</html>
